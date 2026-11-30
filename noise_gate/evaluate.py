@@ -5,14 +5,14 @@ do event-based sensitivity, false positives per hour and detection latency
 change, and what does the gate cost in model size, compute and memory?
 
 Inputs
-  --pred      per-window seizure probabilities from the seizure model
-              (Person B), BEFORE any post-processing, on the gate's window
+  --pred      per-window seizure probabilities from the seizure model,
+              BEFORE any post-processing, on the gate's window
               grid (2 s windows, 1 s step, first window at 0 s). CSV files,
               or folders of them, with columns
                   recording_id, window_start_s, p_seizure
   --gate-dir  gate tables from noise_gate.apply_gate
   events      seizure onsets/offsets, read from each recording's events.tsv
-  --scorer    optional JSON with Person A's scorer settings (threshold, k, n,
+  --scorer    optional JSON with the team's scorer settings (threshold, k, n,
               merge_s, pre_s, post_s); defaults are downstream.DEFAULTS
   --baseline-compute  optional JSON with the seizure model's own costs:
               {"model_size_mb": .., "ms_per_window": .., "peak_ram_mb": ..}
@@ -229,7 +229,7 @@ def main():
     ap.add_argument("--root", default=SEIZEIT2_ROOT)
     ap.add_argument("--config", default=CONFIG_PATH)
     ap.add_argument("--p-threshold", type=float, help="TUAR-gate cutoff (default: config)")
-    ap.add_argument("--scorer", help="JSON file with scorer settings (Person A)")
+    ap.add_argument("--scorer", help="JSON file with the team's scorer settings")
     ap.add_argument("--baseline-compute", help="JSON with the seizure model's costs")
     ap.add_argument("--gate-compute", default=GATE_COMPUTE)
     args = ap.parse_args()

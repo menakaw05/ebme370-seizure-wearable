@@ -3,7 +3,7 @@
 Per recording you need, on the shared 2 s / 1 s window grid:
   window_start_s   from the gate table
   p_seizure        the seizure model's per-window probability BEFORE
-                   post-processing (Person B)
+                   post-processing
   gate             0/1 per window from apply_gate (any variant)
   seizures         [(onset_s, offset_s)] from events.tsv
   duration_s       recording length
@@ -20,8 +20,8 @@ Pipeline (mirrors the SeizeIT2 baseline as described in our plan):
      onset - seizure onset.
 
 The tolerances and merge gap are PLACEHOLDERS (pre 30 s, post 60 s, merge
-90 s): Person A owns the official event scoring, and these defaults should be
-replaced by whatever that scorer uses so all teammates report the same thing.
+90 s): replace them with the team's official event-scoring settings so
+everyone reports the same thing.
 """
 
 import numpy as np

@@ -1,7 +1,7 @@
 # Noise gate: HPC hand-off
 
 For whoever runs the gate on the full SeizeIT2 dataset and produces the
-baseline-vs-gated comparison. Written by Krupa (Person C), 2026-11-30.
+baseline-vs-gated comparison. Written by Krupa, 2026-11-30.
 
 ## What the gate does
 
@@ -29,8 +29,8 @@ that.
 | `outputs/gate_model.joblib` | from Krupa directly (it is not in the repo). Check that `shasum -a 256 outputs/gate_model.joblib` prints `a796df6e02bb6bb73a048edcb77d31299b0983437ed57794b02557a7b50ee584`; the code refuses any other file. |
 | `configs/gate_v1.json` | in the code: frozen thresholds (p_noisy cutoff, amplitude range, motion thresholds) |
 | SeizeIT2 (OpenNeuro ds005873, CC0) | download it yourself, step 3. You do **not** need TUAR. |
-| Seizure model predictions | Person B, in the format in section 5 |
-| Scorer settings and validation list | Person A |
+| Seizure model predictions | from whoever runs the seizure model, in the format in section 5 |
+| Scorer settings and validation list | from whoever owns the event scoring and the data split |
 
 ## 2. Set up (once)
 
@@ -121,7 +121,7 @@ The gate writes three files per recording to `outputs/seizeit2_gate/`:
     --baseline-compute configs/baseline_compute.json
 ```
 
-- `--scorer`: Person A's settings: threshold, k, n, merge_s, pre_s, post_s. Leave it out to use the placeholders in `noise_gate/downstream.py`.
+- `--scorer`: the team's official scorer settings: threshold, k, n, merge_s, pre_s, post_s. Leave it out to use the placeholders in `noise_gate/downstream.py`.
 - `--baseline-compute`: copy `configs/baseline_compute.template.json` and fill in the seizure model's costs.
 
 It writes to `outputs/eval/<name>/`:
@@ -144,7 +144,7 @@ For each system, the columns are defined as follows.
 
 | Column | Meaning |
 |---|---|
-| Event sensitivity (95% CI) | seizures detected / all seizures. A seizure counts as detected if an alarm overlaps [onset − 30 s, offset + 60 s]. These tolerances are placeholders until Person A's scorer. |
+| Event sensitivity (95% CI) | seizures detected / all seizures. A seizure counts as detected if an alarm overlaps [onset − 30 s, offset + 60 s]. These tolerances are placeholders until the team's official scorer settings are in. |
 | False positives / h | alarms that overlap no seizure tolerance window, divided by recording hours |
 | Detection latency | alarm time minus seizure onset; median over detected seizures |
 | Windows skipped | share of windows the gate removed |
@@ -163,7 +163,7 @@ Measure the seizure model the same way: one window at a time, one thread, and mo
 
 ### Order of work (keep the test set clean)
 
-1. Gate the training subjects. Evaluate on **Person A's validation subjects**.
+1. Gate the training subjects. Evaluate on **the team's validation subjects**.
 2. In `sweep.csv`, pick the p_noisy cutoff with the lowest false positives per hour while "seizures lost" stays at 0 (or the tolerance the team agrees). Re-evaluate with `--p-threshold <x>`. No need to re-run the gate: the CSVs keep `p_noisy`. Record the choice by copying `configs/gate_v1.json` to `gate_v1.1.json` with the new `p_threshold`.
 3. Only then, once:
    ```bash
@@ -184,12 +184,12 @@ Measure the seizure model the same way: one window at a time, one thread, and mo
   - scaling each recording by its typical window instead of its standard deviation (better on TUAR, AUROC 0.83 → 0.84, but worse on seizure windows)
 
   The scripts are `scripts/experiment_calibration.py` and `scripts/experiment_robust_scale.py`.
-- **The amplitude rule's statistic is not verified.** We used the RMS of the 0.5–100 Hz signal, but have not checked it against the SeizeIT2 baseline code. Person B should confirm.
+- **The amplitude rule's statistic is not verified.** We used the RMS of the 0.5–100 Hz signal, but have not checked it against the SeizeIT2 baseline code. Whoever runs the baseline should confirm.
 - **The motion thresholds come from only 4 subjects** (95th percentile). To refit them on the training subjects, after they are gated:
   1. `cp configs/gate_v1.json configs/gate_v1.1.json`
   2. `apply_gate --subjects train --fit-motion --config configs/gate_v1.1.json`. This reads the saved per-window values and needs about a second.
   3. Re-run `apply_gate --subjects train --config configs/gate_v1.1.json --overwrite` to apply the new thresholds.
-- **The scorer settings are placeholders.** Use Person A's.
+- **The scorer settings are placeholders.** Use the team's official ones.
 - **Sensitivity has an upper bound under the 8-of-10 rule:** seizures shorter than about 10 s can never raise an alarm. A perfect detector found 9/9 seizures on the dev subjects (shortest 21 s), so this is not an issue there.
 
 ## 8. Rules
