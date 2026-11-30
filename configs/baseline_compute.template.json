@@ -1,0 +1,6 @@
+{
+  "_how": "Fill in for the seizure model, measured the same way as scripts/benchmark_gate.py: one 2 s window at a time on ONE CPU thread (median ms), memory = model + one window's buffers, size = model file on disk. Delete this _how line or leave it; evaluate ignores unknown keys.",
+  "model_size_mb": null,
+  "ms_per_window": null,
+  "peak_ram_mb": null
+}
