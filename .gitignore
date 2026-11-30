@@ -1,0 +1,14 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Data
+v3.0.1/
+data/
+*.edf
+*.EDF
+
+# Derived outputs (feature tables, gate tables, models)
+outputs/
+*.joblib
