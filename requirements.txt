@@ -1,0 +1,10 @@
+# Tested with Python 3.13.5 on macOS. Pinned to the versions the gate was built with:
+# the gate model is a pickled scikit-learn object, so keep scikit-learn at 1.9.1.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+mne==1.13.2
+PyWavelets==1.8.0
+matplotlib
+threadpoolctl

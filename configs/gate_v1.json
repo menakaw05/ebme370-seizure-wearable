@@ -1,0 +1,21 @@
+{
+  "version": "gate-v1",
+  "frozen": "2026-11-30",
+  "model_file": "outputs/gate_model.joblib",
+  "model_sha256": "a796df6e02bb6bb73a048edcb77d31299b0983437ed57794b02557a7b50ee584",
+  "p_threshold": 0.9,
+  "p_threshold_note": "Provisional. Chosen on dev subjects sub-013/016/036/037 from proxies (flags 17% of windows, catches 96% of impedance-check windows, flags 13% of seizure windows). Re-tune on validation subjects with evaluate --sweep; the gate CSVs keep p_noisy so no re-run is needed.",
+  "amp_stat": "rms",
+  "amp_range_uv": [13.0, 150.0],
+  "amp_note": "SeizeIT2 baseline amplitude rule as we understood it; exact statistic NOT verified against the baseline code.",
+  "motion": {
+    "acc_var": 0.00342785330748211,
+    "emg_rms": 179.43880385285303,
+    "rule": "95th percentile over 6 tuning recordings (sub-013, sub-016, sub-036, sub-037)"
+  },
+  "window_s": 2.0,
+  "step_s": 1.0,
+  "fs_hz": 250,
+  "notch_hz": [50, 100],
+  "band_hz": [0.5, 100.0]
+}
