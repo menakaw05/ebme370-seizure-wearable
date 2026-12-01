@@ -12,3 +12,12 @@ data/
 # Derived outputs (feature tables, gate tables, models)
 outputs/
 *.joblib
+
+# macOS
+.DS_Store
+
+# Seizure model (seizeit2/): run outputs and logs stay on disk / the HPC
+seizeit2/net/save_dir/
+seizeit2/logs/
+*.log
+.conda/

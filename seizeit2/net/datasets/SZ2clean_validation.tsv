@@ -1,0 +1,13 @@
+# Source: SeizeIt2
+# Dataset: Validation set (10 subjects held out from official training set)
+""
+sub-009
+sub-016
+sub-018
+sub-033
+sub-049
+sub-058
+sub-061
+sub-064
+sub-073
+sub-084
